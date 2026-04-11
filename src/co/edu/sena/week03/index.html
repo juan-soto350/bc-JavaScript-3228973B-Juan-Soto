@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🧘 ZenFlow | Sistema de Gestión</title>
+    <link rel="stylesheet" href="styles.css"/>
+  </head>
+  <body>
+    <div class="app-container">
+
+      <!-- ══ Header ══ -->
+      <header class="header">
+        <h1>🧘 ZenFlow</h1>
+        <p class="subtitle">Sistema de Gestión · App de Meditación y Mindfulness</p>
+      </header>
+
+      <!-- ══ Pestañas de navegación ══ -->
+      <nav class="tabs">
+        <button class="tab-btn active" data-tab="catalog">🌿 Catálogo</button>
+        <button class="tab-btn" data-tab="users">👥 Usuarios</button>
+        <button class="tab-btn" data-tab="transactions">🔄 Prácticas</button>
+        <button class="tab-btn" data-tab="stats">📊 Estadísticas</button>
+      </nav>
+
+      <!-- ══ Contenido de pestañas ══ -->
+      <main class="tab-content">
+
+        <!-- CATÁLOGO -->
+        <section id="catalog" class="tab-panel active">
+          <div class="panel-header">
+            <h2>🌿 Catálogo de Sesiones</h2>
+            <div class="actions">
+              <input
+                type="text"
+                id="search-input"
+                placeholder="Buscar por nombre o instructor..."
+              />
+              <select id="filter-type">
+                <option value="all">Todos los tipos</option>
+                <option value="BreathingSession">🌬️ Respiración</option>
+                <option value="MindfulnessSession">🧠 Mindfulness</option>
+                <option value="SleepSession">🌙 Sueño</option>
+                <option value="MovementSession">🤸 Movimiento</option>
+                <option value="VisualizationSession">🌈 Visualización</option>
+              </select>
+              <select id="filter-status">
+                <option value="all">Todos</option>
+                <option value="active">Activas</option>
+                <option value="inactive">Inactivas</option>
+              </select>
+              <button id="add-item-btn" class="btn btn-primary">+ Agregar Sesión</button>
+            </div>
+          </div>
+          <div id="item-list" class="items-grid"></div>
+          <div id="empty-state" class="empty-state" style="display: none;">
+            <div class="empty-state-icon">🧘</div>
+            <p class="empty-state-text">No hay sesiones en el catálogo</p>
+            <p class="hint">Agrega tu primera sesión usando el botón superior</p>
+          </div>
+        </section>
+
+        <!-- USUARIOS -->
+        <section id="users" class="tab-panel">
+          <div class="panel-header">
+            <h2>👥 Usuarios del Sistema</h2>
+            <div class="actions">
+              <input type="text" id="search-users" placeholder="Buscar usuario..." />
+              <select id="filter-role">
+                <option value="all">Todos los roles</option>
+                <option value="Practitioner">🧘 Practicante</option>
+                <option value="Instructor">🎓 Instructor</option>
+              </select>
+              <button id="add-user-btn" class="btn btn-primary">+ Agregar Usuario</button>
+            </div>
+          </div>
+          <div id="user-list" class="members-grid"></div>
+        </section>
+
+        <!-- PRÁCTICAS / TRANSACCIONES -->
+        <section id="transactions" class="tab-panel">
+          <div class="panel-header">
+            <h2>🔄 Historial de Prácticas</h2>
+          </div>
+          <div id="transaction-list" class="transactions-list"></div>
+        </section>
+
+        <!-- ESTADÍSTICAS -->
+        <section id="stats" class="tab-panel">
+          <div class="panel-header">
+            <h2>📊 Estadísticas del Sistema</h2>
+          </div>
+          <div id="stats-container" class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon">🌿</div>
+              <span class="stat-value" id="stat-total">0</span>
+              <span class="stat-label">Total Sesiones</span>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon">✅</div>
+              <span class="stat-value" id="stat-active">0</span>
+              <span class="stat-label">Activas</span>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon">⏸️</div>
+              <span class="stat-value" id="stat-inactive">0</span>
+              <span class="stat-label">Inactivas</span>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon">👥</div>
+              <span class="stat-value" id="stat-users">0</span>
+              <span class="stat-label">Usuarios</span>
+            </div>
+          </div>
+          <div id="stats-details"></div>
+        </section>
+
+      </main><!-- /tab-content -->
+
+
+      <!-- ══ Modal: Agregar / Editar Sesión ══ -->
+      <div id="item-modal" class="modal">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h3 id="modal-title">➕ Agregar Sesión</h3>
+            <button class="close-btn" id="close-modal">&times;</button>
+          </div>
+          <form id="item-form" class="modal-form">
+
+            <div class="form-group">
+              <label for="item-type">Tipo de sesión *</label>
+              <select id="item-type" required>
+                <option value="">Selecciona un tipo</option>
+                <option value="BreathingSession">🌬️ Respiración</option>
+                <option value="MindfulnessSession">🧠 Mindfulness</option>
+                <option value="SleepSession">🌙 Sueño</option>
+                <option value="MovementSession">🤸 Movimiento</option>
+                <option value="VisualizationSession">🌈 Visualización</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="item-name">Nombre de la sesión *</label>
+              <input
+                type="text"
+                id="item-name"
+                placeholder="Ej: Respiración 4-7-8 para dormir"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="item-location">Instructor / Autor</label>
+              <input
+                type="text"
+                id="item-location"
+                placeholder="Ej: Ana López"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="item-duration">Duración (minutos)</label>
+              <input type="number" id="item-duration" min="1" max="120" placeholder="15" />
+            </div>
+
+            <div class="form-group">
+              <label for="item-level">Nivel de intensidad</label>
+              <select id="item-level">
+                <option value="beginner">🟢 Principiante</option>
+                <option value="intermediate" selected>🟡 Intermedio</option>
+                <option value="advanced">🔴 Avanzado</option>
+              </select>
+            </div>
+
+            <!-- Campos dinámicos según tipo (opcionales, expandibles) -->
+            <div id="dynamic-fields"></div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">💾 Guardar</button>
+              <button type="button" class="btn btn-secondary" id="cancel-btn">Cancelar</button>
+            </div>
+          </form>
+        </div>
+      </div><!-- /item-modal -->
+
+
+      <!-- ══ Modal: Agregar Usuario ══ -->
+      <div id="user-modal" class="modal">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h3>➕ Agregar Usuario</h3>
+            <button class="close-btn" id="close-user-modal">&times;</button>
+          </div>
+          <form id="user-form" class="modal-form">
+
+            <div class="form-group">
+              <label for="user-role">Rol *</label>
+              <select id="user-role" required>
+                <option value="">Selecciona un rol</option>
+                <option value="Practitioner">🧘 Practicante</option>
+                <option value="Instructor">🎓 Instructor</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="user-name">Nombre completo *</label>
+              <input type="text" id="user-name" required placeholder="Nombre completo" />
+            </div>
+
+            <div class="form-group">
+              <label for="user-email">Email *</label>
+              <input type="email" id="user-email" required placeholder="correo@ejemplo.com" />
+            </div>
+
+            <!-- Campo especialidad — solo visible para Instructor -->
+            <div class="form-group" id="specialty-group" style="display:none">
+              <label for="user-specialty">Especialidad</label>
+              <input
+                type="text"
+                id="user-specialty"
+                placeholder="Ej: Meditación Vipassana"
+              />
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">💾 Guardar</button>
+              <button type="button" class="btn btn-secondary" id="cancel-user-btn">Cancelar</button>
+            </div>
+          </form>
+        </div>
+      </div><!-- /user-modal -->
+
+    </div><!-- /app-container -->
+
+    <!-- Script principal -->
+    <script src="script.js"></script>
+  </body>
+</html>

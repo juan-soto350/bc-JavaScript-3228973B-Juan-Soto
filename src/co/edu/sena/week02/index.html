@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZenFlow | Gestor de Sesiones 🧘</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+<div class="container">
+
+  <!-- HEADER -->
+  <header class="card header">
+    <h1>🧘 ZenFlow — Gestor de Sesiones</h1>
+    <p class="sub">App de Meditación y Mindfulness | Salud y Bienestar</p>
+    <div class="stats-bar">
+      <span>Total: <strong id="stat-total">0</strong></span>
+      <span>Activas: <strong id="stat-active">0</strong></span>
+      <span>Inactivas: <strong id="stat-inactive">0</strong></span>
+    </div>
+  </header>
+
+  <!-- FORMULARIO -->
+  <section class="card">
+    <h2 id="form-title">➕ Nueva Sesión</h2>
+    <form id="item-form" novalidate>
+      <input type="hidden" id="item-id" />
+
+      <div class="form-group">
+        <label for="item-name">Nombre de la sesión *</label>
+        <input type="text" id="item-name" placeholder="Ej: Respiración 4-7-8 para dormir" />
+      </div>
+
+      <div class="form-group">
+        <label for="item-description">Descripción (opcional)</label>
+        <textarea id="item-description" rows="2" placeholder="Describe brevemente esta sesión..."></textarea>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="item-category">Categoría</label>
+          <select id="item-category">
+            <option value="breathing">🌬️ Respiración</option>
+            <option value="mindfulness">🧠 Mindfulness</option>
+            <option value="sleep">🌙 Sueño</option>
+            <option value="movement">🤸 Movimiento</option>
+            <option value="visualization">🌈 Visualización</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="item-priority">Intensidad</label>
+          <select id="item-priority">
+            <option value="low">🟢 Baja</option>
+            <option value="medium" selected>🟡 Media</option>
+            <option value="high">🔴 Alta</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="item-duration">Duración (min)</label>
+          <input type="number" id="item-duration" min="1" max="120" placeholder="Ej: 15" />
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary" id="submit-btn">✅ Crear sesión</button>
+        <button type="button" class="btn btn-secondary" id="cancel-btn" style="display:none">❌ Cancelar</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- FILTROS -->
+  <section class="card">
+    <div class="filters">
+      <div class="filter-group">
+        <label for="filter-status">Estado</label>
+        <select id="filter-status">
+          <option value="all">Todas</option>
+          <option value="active">Activas</option>
+          <option value="inactive">Inactivas</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="filter-category">Categoría</label>
+        <select id="filter-category">
+          <option value="all">Todas</option>
+          <option value="breathing">🌬️ Respiración</option>
+          <option value="mindfulness">🧠 Mindfulness</option>
+          <option value="sleep">🌙 Sueño</option>
+          <option value="movement">🤸 Movimiento</option>
+          <option value="visualization">🌈 Visualización</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="filter-priority">Intensidad</label>
+        <select id="filter-priority">
+          <option value="all">Todas</option>
+          <option value="high">🔴 Alta</option>
+          <option value="medium">🟡 Media</option>
+          <option value="low">🟢 Baja</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="search-input">Buscar</label>
+        <input type="text" id="search-input" placeholder="Buscar sesiones..." />
+      </div>
+    </div>
+  </section>
+
+  <!-- LISTA -->
+  <section class="card">
+    <div class="items-header">
+      <h2>🌿 Sesiones de Meditación</h2>
+      <button class="btn btn-outline" id="clear-inactive">🗑️ Limpiar Inactivas</button>
+    </div>
+    <div id="item-list" class="item-list"></div>
+    <div id="empty-state" class="empty-state">
+      <p>🧘 No hay sesiones que mostrar</p>
+      <p class="empty-hint">Crea tu primera sesión usando el formulario de arriba</p>
+    </div>
+  </section>
+
+  <!-- ESTADÍSTICAS -->
+  <section class="card">
+    <h2 style="margin-bottom:1.25rem">📊 Estadísticas Detalladas</h2>
+    <div id="stats-details" class="stats-grid"></div>
+  </section>
+
+</div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast"></div>
+    <script src="script.js"></script>
+  </body>
+</html>

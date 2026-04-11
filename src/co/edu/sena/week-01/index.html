@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZenFlow — Ficha Interactiva</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Controles de tema -->
+  <div class="theme-controls">
+    <button id="btnDark" class="theme-btn" title="Modo oscuro / claro">🌙</button>
+    <button id="btnBW"   class="theme-btn" title="Blanco y negro">◑</button>
+  </div>
+
+  <div class="container">
+    <div class="card">
+
+      <!-- HEADER -->
+      <div class="card-header">
+        <div class="avatar">
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="90" height="90">
+            <circle cx="50" cy="50" r="49" fill="rgba(255,255,255,0.10)"/>
+            <circle cx="50" cy="50" r="44" fill="none" stroke="rgba(255,255,255,0.25)"
+                    stroke-width="1.2" stroke-dasharray="6 4"/>
+            <circle cx="50" cy="26" r="11" fill="white" opacity="0.93"/>
+            <ellipse cx="50" cy="55" rx="16" ry="15" fill="white" opacity="0.85"/>
+            <ellipse cx="33" cy="69" rx="13" ry="5.5" fill="white" opacity="0.78"
+                     transform="rotate(-18 33 69)"/>
+            <ellipse cx="67" cy="69" rx="13" ry="5.5" fill="white" opacity="0.78"
+                     transform="rotate(18 67 69)"/>
+            <ellipse cx="27" cy="56" rx="10" ry="4.5" fill="white" opacity="0.70"
+                     transform="rotate(28 27 56)"/>
+            <ellipse cx="73" cy="56" rx="10" ry="4.5" fill="white" opacity="0.70"
+                     transform="rotate(-28 73 56)"/>
+          </svg>
+        </div>
+        <h1>ZenFlow</h1>
+        <p class="sub">App de Meditación y Mindfulness · ZEN-001</p>
+        <p class="loc">📍 Bogotá, Colombia</p>
+      </div>
+
+      <!-- SOBRE LA APP -->
+      <div class="card-section">
+        <h2>🧘 Sobre la App</h2>
+        <p class="bio">
+          Plataforma digital de meditación y mindfulness que conecta practicantes con
+          sesiones guiadas de instructores certificados. Accesible desde cualquier
+          dispositivo, a cualquier hora, democratizando el acceso al bienestar mental.
+        </p>
+      </div>
+
+      <!-- CONTACTO -->
+      <div class="card-section">
+        <h2>📬 Contacto</h2>
+        <div class="contact-list">
+          <div class="contact-row">
+            <span class="ic">📧</span>
+            <span>ZenFlow@gmail.com</span>
+            <button id="btnCopy" class="btn btn-sm">Copiar info</button>
+          </div>
+          <div class="contact-row">
+            <span class="ic">📱</span>
+            <span>+57 311 854 7627</span>
+          </div>
+          <div class="contact-row">
+            <span class="ic">🌐</span>
+            <span>www.zenflow.app</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SESIONES -->
+      <div class="card-section">
+        <h2>🌿 Sesiones Destacadas</h2>
+        <div id="sessionsList" class="sessions-grid"></div>
+        <button id="btnToggle" class="btn btn-ghost">Ver más sesiones ↓</button>
+      </div>
+
+      <!-- REDES -->
+      <div class="card-section">
+        <h2>🔗 Conéctate</h2>
+        <div id="socialRow" class="social-row"></div>
+      </div>
+
+      <!-- ESTADÍSTICAS -->
+      <div class="card-section">
+        <h2>📊 Estadísticas</h2>
+        <div id="statsRow" class="stats-row"></div>
+      </div>
+
+    </div><!-- /card -->
+
+    <footer class="footer">
+      <p>Built with ❤️ using ES2023 JavaScript</p>
+      <p>Week 01 Project · ZenFlow · Salud y Bienestar</p>
+    </footer>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

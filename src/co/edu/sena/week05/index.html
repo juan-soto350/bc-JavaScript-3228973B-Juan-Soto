@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🧘 ZenFlow | Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="header">
+    <h1>🧘 ZenFlow</h1>
+    <p>Dashboard de Análisis · Meditación &amp; Mindfulness</p>
+  </header>
+
+  <main class="dashboard">
+
+    <!-- Estadísticas generales -->
+    <section class="card stats-card">
+      <h2>📈 Estadísticas Generales</h2>
+      <div class="stats-grid">
+        <div class="stat-item">
+          <span class="stat-value" id="total-sales">--</span>
+          <span class="stat-label">Total Asistentes</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value" id="total-orders">--</span>
+          <span class="stat-label">Registros</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value" id="avg-order">--</span>
+          <span class="stat-label">Promedio / Registro</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value" id="total-items">--</span>
+          <span class="stat-label">Sesiones Impartidas</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Top instructores -->
+    <section class="card">
+      <h2>🏆 Top Instructores</h2>
+      <div id="top-customers" class="list-container">
+        <p class="loading">Cargando...</p>
+      </div>
+    </section>
+
+    <!-- Por sala -->
+    <section class="card">
+      <h2>🏛️ Asistentes por Sala</h2>
+      <div id="sales-by-region" class="list-container">
+        <p class="loading">Cargando...</p>
+      </div>
+    </section>
+
+    <!-- Por categoría -->
+    <section class="card">
+      <h2>🌿 Asistentes por Categoría</h2>
+      <div id="sales-by-category" class="list-container">
+        <p class="loading">Cargando...</p>
+      </div>
+    </section>
+
+    <!-- Sesiones más populares -->
+    <section class="card">
+      <h2>🔥 Sesiones Más Populares</h2>
+      <div id="top-products" class="list-container">
+        <p class="loading">Cargando...</p>
+      </div>
+    </section>
+
+    <!-- Tendencia mensual -->
+    <section class="card full-width">
+      <h2>📅 Tendencia Mensual</h2>
+      <div id="monthly-trend" class="trend-container">
+        <p class="loading">Cargando...</p>
+      </div>
+    </section>
+
+    <!-- Registros recientes -->
+    <section class="card full-width">
+      <h2>📋 Registros Recientes</h2>
+      <div id="recent-orders" class="table-container">
+        <p class="loading">Cargando...</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>Week 05 · Arrays Avanzados ES2023 · ZenFlow Bootcamp</p>
+  </footer>
+
+  <script type="module" src="starter/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🧘 ZenFlow | Inventario de Sesiones</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="app">
+
+  <header class="header">
+    <h1>🧘 ZenFlow</h1>
+    <p>Gestión de Sesiones · Meditación &amp; Mindfulness</p>
+  </header>
+
+  <main class="main">
+
+    <!-- Formulario agregar -->
+    <section class="card">
+      <h2>➕ Agregar Sesión</h2>
+      <form id="product-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Nombre</label>
+            <input type="text" id="name" name="name" required placeholder="Nombre de la sesión" />
+          </div>
+          <div class="form-group">
+            <label for="category">Categoría</label>
+            <select id="category" name="category" required></select>
+          </div>
+        </div>
+        <div class="form-row">
+          <!-- price reutilizado = duración -->
+          <div class="form-group">
+            <label for="price">Duración (min)</label>
+            <input type="number" id="price" name="price" min="1" required placeholder="15" />
+          </div>
+          <!-- quantity reutilizado = plazas -->
+          <div class="form-group">
+            <label for="quantity">Plazas</label>
+            <input type="number" id="quantity" name="quantity" min="0" required placeholder="20" />
+          </div>
+          <div class="form-group">
+            <label for="level">Nivel</label>
+            <select id="level" name="level" required></select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="instructor">Instructor</label>
+            <input type="text" id="instructor" name="instructor" placeholder="Nombre del instructor" />
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Agregar Sesión</button>
+          <button type="reset"  class="btn btn-secondary">Limpiar</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Filtros -->
+    <section class="card">
+      <h2>🔍 Filtros</h2>
+      <div class="filters">
+        <div class="form-group">
+          <input type="text" id="search" placeholder="Buscar sesión o instructor..." />
+        </div>
+        <div class="form-group">
+          <select id="filter-category"></select>
+        </div>
+        <div class="form-group">
+          <select id="filter-stock">
+            <option value="">Todas las plazas</option>
+            <option value="low">Plazas bajas (&lt; 10)</option>
+            <option value="out">Sin plazas</option>
+            <option value="available">Disponibles</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tabla de sesiones -->
+    <section class="card">
+      <div class="card-header">
+        <h2>🌿 Sesiones</h2>
+        <div style="display:flex;gap:.5rem;align-items:center;">
+          <span id="product-count" class="badge">0 sesiones</span>
+          <button id="export-btn" class="btn btn-secondary btn-small">⬇️ Exportar CSV</button>
+        </div>
+      </div>
+      <div class="table-container">
+        <table id="products-table">
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Categoría</th>
+              <th>Duración</th>
+              <th>Plazas</th>
+              <th>Nivel</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="products-body">
+            <tr><td colspan="6" class="empty-state">No hay sesiones. ¡Agrega una!</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Reportes (lazy load) -->
+    <section class="card">
+      <div class="card-header">
+        <h2>📊 Reportes</h2>
+        <button id="load-reports" class="btn btn-secondary">Cargar Reportes</button>
+      </div>
+      <div id="reports-container" class="reports-grid">
+        <p class="placeholder">Haz clic en "Cargar Reportes" para ver estadísticas</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>Week 04 · Destructuring &amp; Módulos ES6 · ZenFlow</p>
+  </footer>
+</div>
+
+<!-- Modal editar -->
+<div id="edit-modal" class="modal hidden">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3>✏️ Editar Sesión</h3>
+      <button class="modal-close" id="modal-close">&times;</button>
+    </div>
+    <form id="edit-form">
+      <input type="hidden" id="edit-id" />
+      <div class="form-group">
+        <label for="edit-name">Nombre</label>
+        <input type="text" id="edit-name" required />
+      </div>
+      <div class="form-group">
+        <label for="edit-category">Categoría</label>
+        <select id="edit-category" required></select>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="edit-price">Duración (min)</label>
+          <input type="number" id="edit-price" min="1" required />
+        </div>
+        <div class="form-group">
+          <label for="edit-quantity">Plazas</label>
+          <input type="number" id="edit-quantity" min="0" required />
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="edit-level">Nivel</label>
+        <select id="edit-level" required></select>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Guardar</button>
+        <button type="button" class="btn btn-secondary" id="cancel-edit">Cancelar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script type="module" src="./starter/main.js"></script>
+</body>
+</html>
